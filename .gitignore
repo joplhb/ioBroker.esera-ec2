@@ -2,8 +2,3 @@ node_modules/
 *.tgz
 *.zip
 .DS_Store
-.idea/
-.vscode/
-Thumbs.db
-npm-debug.log*
-

@@ -1,25 +1,23 @@
-# ioBroker.esera-ec2 0.3.1
+# ioBroker.esera-ec2 0.3.2
 
-Development adapter for ESERA EC2, MSP100/200/202/203 and the EC2 system I/O.
+Development adapter for ESERA EC2 gateways.
 
+## Supported devices
+- DS18B20, DS18S20 and DS1822 1-Wire temperature sensors
+- DS2401/iButton presence identifiers
+- DS2423 counters
+- DS2408/DS2413 style digital I/O as generic digital channels
+- DS2450 style analog I/O as generic analog channels
+- MSP100, MSP200, MSP202 and MSP203
+- EC2 internal digital inputs, relay outputs and 0-10 V output
+- Unknown 1-Wire devices as generic raw channels
 
-## 0.3.1
-- Removed the free command templates.
-- Added fixed ESERA ASCII commands for EC2 system outputs: `set,sys,out,<channel>,<0|1>`.
-- Added fixed analog command: `set,sys,ana,<0..1000>`.
-- Added a serialized command queue.
-- Commands wait until the controller reports `READY`.
-- A command is acknowledged in ioBroker only after matching `SYS2` or `SYS3` feedback.
-- Added command timeout and diagnostics.
+Temperature telegrams are expected as controller-formatted integer values. The default divisor is 100 and can be changed per device.
 
-## Feedback formats
-- `SYS1_1`: four digital inputs, bit image 0..15.
-- `SYS2_1`: five relay outputs, bit image 0..31.
-- `SYS3`: analog output 0..1000, corresponding to 0..10.00 V.
+## 0.3.2
+- Added ROM-family based automatic device detection.
+- Added direct parsing of `1_<ROM-ID>_<record>|<value>` and `1_OWD<n>_<record>|<value>` telegrams.
+- Added configurable 1-Wire device list and generic fallback channels.
+- Retained MSP203 smoke handling and EC2 system I/O control from 0.3.1.
 
-Test output switching without a connected load first. This adapter does not replace electrical safety measures.
-
-## Acknowledgements
- 
-This project was developed with assistance from Microsoft Copilot.
-It is an independent open-source project and is not affiliated with, endorsed by, or sponsored by Microsoft.
+Developed with assistance from Microsoft Copilot. This is an independent open-source project and is not affiliated with, endorsed by, or sponsored by Microsoft.
