@@ -1,0 +1,17 @@
+{"name":"iobroker.esera-ec2",
+"version":"0.3.1",
+"description":"ioBroker adapter for ESERA EC2, MSP sensors and system I/O",
+"main":"main.js","author":"Joachim Platzer",
+"license":"MIT",
+"repository": {
+    "type": "git",
+    "url": "git+https://github.com/joplhb/ioBroker.esera-ec2.git"
+  },
+"bugs": {
+    "url": "https://github.com/joplhb/ioBroker.esera-ec2/issues"
+  },
+"homepage": "https://github.com/joplhb/ioBroker.esera-ec2#readme",
+"engines":{"node":">=18"},
+"dependencies":{"@iobroker/adapter-core":"^3.2.3"},
+"scripts":{"test":"node --test test/*.test.js",
+"check":"node --check main.js && node --check lib/protocol.js && node --check lib/command-queue.js"}}
