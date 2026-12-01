@@ -1,1 +1,14 @@
-{"name":"iobroker.esera-ec2","version":"0.3.2","description":"ioBroker adapter for ESERA EC2, 1-Wire sensors, MSP sensors and system I/O","main":"main.js","author":"Joachim","license":"MIT","engines":{"node":">=18"},"dependencies":{"@iobroker/adapter-core":"^3.2.3"},"scripts":{"test":"node --test test/*.test.js","check":"node --check main.js && node --check lib/protocol.js && node --check lib/command-queue.js && node --check lib/device-decoder.js"}}
+{
+  "name": "iobroker.esera-ec2",
+  "version": "0.3.4",
+  "description": "ioBroker adapter for ESERA EC2, 1-Wire sensors, MSP sensors and system I/O",
+  "main": "main.js",
+  "author": "Joachim",
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "dependencies": { "@iobroker/adapter-core": "^3.2.3" },
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node --check main.js && node --check lib/protocol.js && node --check lib/device-decoder.js"
+  }
+}

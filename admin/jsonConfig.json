@@ -1,1 +1,36 @@
-{"type":"tabs","items":{"connection":{"type":"panel","label":"Verbindung","items":{"host":{"type":"text","label":"IP-Adresse oder Hostname","placeholder":"192.168.1.50","sm":12,"md":8,"newLine":true},"port":{"type":"number","label":"TCP-Port","min":1,"max":65535,"sm":12,"md":4},"reconnectInterval":{"type":"number","label":"Wiederverbindung (ms)","min":1000,"sm":12,"md":4,"newLine":true},"commandDelay":{"type":"number","label":"Abstand zwischen Befehlen (ms)","min":50,"max":5000,"sm":12,"md":4},"commandTimeout":{"type":"number","label":"Rückmelde-Timeout (ms)","min":500,"max":60000,"sm":12,"md":4},"debugRaw":{"type":"checkbox","label":"Rohtelegramme speichern","sm":12,"newLine":true}}},"devices":{"type":"panel","label":"1-Wire-Geräte","items":{"_info":{"type":"staticText","text":"Unterstützt: DS18B20, DS18S20, DS1822, iButton/DS2401, DS2423-Zähler, digitale und analoge Ein-/Ausgänge, MSP100/200/202/203 sowie generische Geräte. Die Kennung kann eine OWD-Nummer oder ROM-ID sein.","sm":12},"autoDetectDevices":{"type":"checkbox","label":"Gerätetyp automatisch aus ROM-Familie und Telegramm erkennen","sm":12,"newLine":true},"unknownDevices":{"type":"checkbox","label":"Unbekannte Geräte mit Rohkanälen anlegen","sm":12},"smokeWarning":{"type":"number","label":"Standard Rauchwarnung µg/m³","min":0,"sm":6,"md":3,"newLine":true},"smokeAlarm":{"type":"number","label":"Standard Rauchalarm µg/m³","min":0,"sm":6,"md":3},"devices":{"type":"table","label":"Angeschlossene 1-Wire-Geräte","sm":12,"newLine":true,"uniqueColumns":["identifier"],"items":[{"type":"checkbox","attr":"enabled","title":"Aktiv","width":"7%","default":true},{"type":"text","attr":"identifier","title":"OWD oder ROM-ID","width":"18%","default":"1"},{"type":"text","attr":"name","title":"Name","width":"20%","default":"Sensor"},{"type":"select","attr":"model","title":"Modell","width":"23%","default":"AUTO","options":[{"label":"Automatisch","value":"AUTO"},{"label":"DS18B20 Temperatur","value":"DS18B20"},{"label":"DS18S20 Temperatur","value":"DS18S20"},{"label":"DS1822 Temperatur","value":"DS1822"},{"label":"iButton / DS2401","value":"DS2401"},{"label":"DS2423 Zähler","value":"DS2423"},{"label":"Digital Ein-/Ausgang","value":"DIGITAL_IO"},{"label":"Analog Ein-/Ausgang","value":"ANALOG_IO"},{"label":"MSP 100","value":"MSP100"},{"label":"MSP 200","value":"MSP200"},{"label":"MSP 202","value":"MSP202"},{"label":"MSP 203 Rauch","value":"MSP203"},{"label":"Generisch","value":"GENERIC"}]},{"type":"text","attr":"articleNumber","title":"Artikelnummer","width":"14%"},{"type":"number","attr":"temperatureDivisor","title":"Temp.-Teiler","width":"10%","min":1,"default":100},{"type":"number","attr":"channels","title":"Kanäle","width":"8%","min":1,"max":32,"default":1}],"default":[]}}},"io":{"type":"panel","label":"EC2 Ein-/Ausgänge","items":{"_notice":{"type":"staticText","text":"Feste ESERA-ASCII-Befehle: set,sys,out,<Kanal>,<0|1> und set,sys,ana,<0..1000>. Senden erst nach READY.","sm":12},"ioEnabled":{"type":"checkbox","label":"System-I/O aktivieren","sm":12,"newLine":true},"controllerNumber":{"type":"number","label":"Controller-Nummer","min":1,"max":99,"sm":12,"md":4,"newLine":true},"inputConfig":{"type":"table","label":"Digitale Eingänge","noDelete":true,"sm":12,"items":[{"type":"text","attr":"name","title":"Name","width":"75%"},{"type":"checkbox","attr":"invert","title":"Invertieren","width":"25%"}],"default":[{"name":"Eingang 1","invert":false},{"name":"Eingang 2","invert":false},{"name":"Eingang 3","invert":false},{"name":"Eingang 4","invert":false}]},"relayConfig":{"type":"table","label":"Relaisausgänge","noDelete":true,"sm":12,"items":[{"type":"text","attr":"name","title":"Name","width":"75%"},{"type":"checkbox","attr":"invert","title":"Invertieren","width":"25%"}],"default":[{"name":"Relais 1","invert":false},{"name":"Relais 2","invert":false},{"name":"Relais 3","invert":false},{"name":"Relais 4","invert":false},{"name":"Wechsler","invert":false}]},"analogName":{"type":"text","label":"Name Analogausgang","sm":12,"md":6,"newLine":true},"analogMin":{"type":"number","label":"Minimum V","min":0,"max":10,"step":0.01,"sm":6,"md":3},"analogMax":{"type":"number","label":"Maximum V","min":0,"max":10,"step":0.01,"sm":6,"md":3}}}}}
+{
+  "type": "tabs",
+  "items": {
+    "connection": {"type":"panel","label":"Verbindung","items":{
+      "host":{"type":"text","label":"IP-Adresse oder Hostname","sm":12,"md":8,"newLine":true},
+      "port":{"type":"number","label":"TCP-Port","min":1,"max":65535,"sm":12,"md":4},
+      "reconnectInterval":{"type":"number","label":"Wiederverbindung (ms)","min":1000,"sm":12,"md":4,"newLine":true},
+      "debugRaw":{"type":"checkbox","label":"Rohtelegramme speichern und auf Debug protokollieren","sm":12,"newLine":true}
+    }},
+    "devices": {"type":"panel","label":"1-Wire-Geräte","items":{
+      "_info":{"type":"staticText","text":"Beim MSP203: ROM-ID eintragen, Modell MSP203 wählen, Artikelnummer 11171 und Auswerteprofil 11132 verwenden. Kanalbelegung: Temperatur, Spannung, Feuchte, Taupunkt, Rauch.","sm":12},
+      "unknownDevices":{"type":"checkbox","label":"Unbekannte Geräte mit Rohkanälen anlegen","sm":12,"newLine":true},
+      "smokeWarning":{"type":"number","label":"Standard Rauchwarnung µg/m³","min":0,"sm":6,"md":3,"newLine":true},
+      "smokeAlarm":{"type":"number","label":"Standard Rauchalarm µg/m³","min":0,"sm":6,"md":3},
+      "devices":{"type":"table","label":"Angeschlossene 1-Wire-Geräte","sm":12,"newLine":true,"uniqueColumns":["identifier"],"items":[
+        {"type":"checkbox","attr":"enabled","title":"Aktiv","width":"6%","default":true},
+        {"type":"text","attr":"identifier","title":"OWD oder ROM-ID","width":"18%"},
+        {"type":"text","attr":"name","title":"Klartextname","width":"18%"},
+        {"type":"select","attr":"model","title":"Modell","width":"18%","default":"AUTO","options":[
+          {"label":"Automatisch","value":"AUTO"},{"label":"DS18B20","value":"DS18B20"},{"label":"DS18S20","value":"DS18S20"},{"label":"DS1822","value":"DS1822"},{"label":"MSP203 Rauch","value":"MSP203"},{"label":"Generisch","value":"GENERIC"}
+        ]},
+        {"type":"text","attr":"articleNumber","title":"Artikelnummer","width":"12%"},
+        {"type":"text","attr":"profile","title":"Auswerteprofil","width":"12%","default":""},
+        {"type":"number","attr":"temperatureDivisor","title":"Teiler","width":"8%","min":1,"default":100},
+        {"type":"number","attr":"channels","title":"Kanäle","width":"8%","min":1,"max":32,"default":1}
+      ],"default":[]}
+    }},
+    "io": {"type":"panel","label":"EC2 Ein-/Ausgänge","items":{
+      "ioEnabled":{"type":"checkbox","label":"System-I/O aktivieren","sm":12,"newLine":true},
+      "controllerNumber":{"type":"number","label":"Controller-Nummer","min":1,"max":99,"sm":12,"md":4,"newLine":true},
+      "analogName":{"type":"text","label":"Name Analogausgang","sm":12,"md":6,"newLine":true},
+      "analogMin":{"type":"number","label":"Minimum V","min":0,"max":10,"step":0.01,"sm":6,"md":3},
+      "analogMax":{"type":"number","label":"Maximum V","min":0,"max":10,"step":0.01,"sm":6,"md":3}
+    }}
+  }
+}

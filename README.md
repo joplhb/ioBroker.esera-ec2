@@ -1,23 +1,15 @@
-# ioBroker.esera-ec2 0.3.2
+# ioBroker.esera-ec2 0.3.4
 
-Development adapter for ESERA EC2 gateways.
-
-## Supported devices
-- DS18B20, DS18S20 and DS1822 1-Wire temperature sensors
-- DS2401/iButton presence identifiers
-- DS2423 counters
-- DS2408/DS2413 style digital I/O as generic digital channels
-- DS2450 style analog I/O as generic analog channels
-- MSP100, MSP200, MSP202 and MSP203
-- EC2 internal digital inputs, relay outputs and 0-10 V output
-- Unknown 1-Wire devices as generic raw channels
-
-Temperature telegrams are expected as controller-formatted integer values. The default divisor is 100 and can be changed per device.
-
-## 0.3.2
-- Added ROM-family based automatic device detection.
-- Added direct parsing of `1_<ROM-ID>_<record>|<value>` and `1_OWD<n>_<record>|<value>` telegrams.
-- Added configurable 1-Wire device list and generic fallback channels.
-- Retained MSP203 smoke handling and EC2 system I/O control from 0.3.1.
+## 0.3.4
+- Added MSP203 decoding based on the compatible ESERA/FHEM 11132 record layout.
+- MSP203 record 1: temperature / 100 °C.
+- Record 2: supply voltage / 100 V.
+- Record 3: relative humidity / 100 %, ignoring the known invalid raw value 10000.
+- Record 4: dew point / 100 °C.
+- Record 5: smoke / 100 µg/m³.
+- Added `smokeWarning` and `smokeAlarm` states.
+- Kept `rawChannel1` through `rawChannel5` for diagnostics.
+- Added configurable `profile` column; use article number `11171` and profile `11132` for MSP203.
+- Raw telegrams are also written to the debug log when diagnostics are enabled.
 
 Developed with assistance from Microsoft Copilot. This is an independent open-source project and is not affiliated with, endorsed by, or sponsored by Microsoft.
