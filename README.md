@@ -25,3 +25,10 @@ Bei einem gültigen Zyklus gilt:
 5. Rauch/Dunst = Rohwert / 100 µg/m³
 
 Developed with assistance from Microsoft Copilot. This is an independent open-source project and is not affiliated with, endorsed by, or sponsored by Microsoft.
+
+## Version 0.3.7 Hotfix
+
+- Behebt die zyklischen Neustarts aus Version 0.3.6.
+- Das Instanzobjekt wird nur noch geschrieben, wenn sich die automatisch erkannte Gerätekonfiguration tatsächlich geändert hat.
+- Beim Start erfolgt keine bedingungslose Speicherung mehr.
+- Nach einer echten neuen Geräteerkennung oder der einmaligen Migration kann weiterhin genau ein Neustart auftreten.
