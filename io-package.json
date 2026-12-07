@@ -1,53 +1,22 @@
 {
   "common": {
-    "name": "esera-ec2",
-    "version": "0.3.5",
-    "title": "ESERA EC2",
+    "name": "esera-ec2", "version": "0.3.6", "title": "ESERA EC2",
     "titleLang": { "de": "ESERA EC2", "en": "ESERA EC2" },
-    "desc": {
-      "de": "ESERA EC2 mit automatischer Erkennung von 1-Wire- und MSP-Sensoren",
-      "en": "ESERA EC2 with automatic discovery of 1-Wire and MSP sensors"
-    },
-    "authors": ["Joachim"],
-    "license": "MIT",
-    "platform": "Javascript/Node.js",
-    "type": "iot-systems",
-    "mode": "daemon",
-    "enabled": true,
-    "loglevel": "info",
-    "connectionType": "local",
-    "dataSource": "push",
-    "adminUI": { "config": "json" },
-    "compact": true,
-    "materialize": true,
-    "dependencies": [{ "js-controller": ">=5.0.0" }],
-    "globalDependencies": [{ "admin": ">=6.0.0" }]
+    "desc": { "de": "ESERA EC2 mit getrennten Temperatur- und Multisensoren", "en": "ESERA EC2 with separate temperature and multi-sensor configuration" },
+    "authors": ["Joachim"], "license": "MIT", "platform": "Javascript/Node.js", "type": "iot-systems",
+    "mode": "daemon", "enabled": true, "loglevel": "info", "connectionType": "local", "dataSource": "push",
+    "adminUI": { "config": "json" }, "compact": true, "materialize": true,
+    "dependencies": [{ "js-controller": ">=5.0.0" }], "globalDependencies": [{ "admin": ">=6.0.0" }]
   },
   "native": {
-    "host": "",
-    "port": 5000,
-    "reconnectInterval": 5000,
-    "debugRaw": false,
-    "autoAddDevices": true,
-    "unknownDevices": true,
-    "removeLegacyChannels": false,
-    "devices": [],
-    "smokeWarning": 500,
-    "smokeAlarm": 1000,
-    "ioEnabled": true,
-    "controllerNumber": 1,
-    "inputConfig": [
-      {"name":"Eingang 1","invert":false}, {"name":"Eingang 2","invert":false},
-      {"name":"Eingang 3","invert":false}, {"name":"Eingang 4","invert":false}
-    ],
-    "relayConfig": [
-      {"name":"Relais 1","invert":false}, {"name":"Relais 2","invert":false},
-      {"name":"Relais 3","invert":false}, {"name":"Relais 4","invert":false},
-      {"name":"Wechsler","invert":false}
-    ],
-    "analogName": "Analogausgang",
-    "analogMin": 0,
-    "analogMax": 10
+    "host": "", "port": 5000, "reconnectInterval": 5000, "debugRaw": false,
+    "autoAddDevices": true, "unknownDevices": true, "removeLegacyChannels": false,
+    "devices": [], "temperatureSensors": [], "multiSensors": [],
+    "smokeWarning": 500, "smokeAlarm": 1000,
+    "ioEnabled": true, "controllerNumber": 1,
+    "inputConfig": [{"name":"Eingang 1","invert":false},{"name":"Eingang 2","invert":false},{"name":"Eingang 3","invert":false},{"name":"Eingang 4","invert":false}],
+    "relayConfig": [{"name":"Relais 1","invert":false},{"name":"Relais 2","invert":false},{"name":"Relais 3","invert":false},{"name":"Relais 4","invert":false},{"name":"Wechsler","invert":false}],
+    "analogName": "Analogausgang", "analogMin": 0, "analogMax": 10
   },
   "objects": [],
   "instanceObjects": [

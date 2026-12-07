@@ -1,6 +1,6 @@
 {
   "name": "iobroker.esera-ec2",
-  "version": "0.3.5",
+  "version": "0.3.6",
   "description": "ioBroker adapter for ESERA EC2, 1-Wire sensors, MSP sensors and system I/O",
   "main": "main.js",
   "author": "Joachim",
