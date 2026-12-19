@@ -1,15 +1,11 @@
 {
   "common": {
     "name": "esera-ec2",
-    "version": "0.3.7",
+    "version": "0.3.8",
     "title": "ESERA EC2",
-    "titleLang": {
-      "de": "ESERA EC2",
-      "en": "ESERA EC2"
-    },
     "desc": {
-      "de": "ESERA EC2 mit getrennten Temperatur- und Multisensoren",
-      "en": "ESERA EC2 with separate temperature and multi-sensor configuration"
+      "de": "1-Wire EC2 mit OWD-ROM-Zuordnung",
+      "en": "EC2 1-Wire with OWD-ROM mapping"
     },
     "authors": [
       "Joachim"
@@ -26,7 +22,6 @@
       "config": "json"
     },
     "compact": true,
-    "materialize": true,
     "dependencies": [
       {
         "js-controller": ">=5.0.0"
@@ -45,57 +40,101 @@
     "debugRaw": false,
     "autoAddDevices": true,
     "unknownDevices": true,
-    "removeLegacyChannels": false,
     "devices": [],
     "temperatureSensors": [],
     "multiSensors": [],
+    "owdMappings": [
+      {
+        "owd": 1,
+        "rom": "4F00001D47284826"
+      },
+      {
+        "owd": 2,
+        "rom": "5B0000068A049B28"
+      },
+      {
+        "owd": 3,
+        "rom": "8E031684AFD9FF28"
+      },
+      {
+        "owd": 4,
+        "rom": "A9031684C3E5FF28"
+      },
+      {
+        "owd": 5,
+        "rom": "BF0316848F0DFF28"
+      },
+      {
+        "owd": 6,
+        "rom": "5A04168561A3FF28"
+      },
+      {
+        "owd": 7,
+        "rom": "F4041782A053FF28"
+      },
+      {
+        "owd": 8,
+        "rom": "5A5A1993FDFFFF28"
+      },
+      {
+        "owd": 9,
+        "rom": "FC0000066EF85028"
+      },
+      {
+        "owd": 10,
+        "rom": "E60000066F964C28"
+      },
+      {
+        "owd": 11,
+        "rom": "530000066F9B4F28"
+      },
+      {
+        "owd": 12,
+        "rom": "D5051781863AFF28"
+      },
+      {
+        "owd": 13,
+        "rom": "6705169056A6FF28"
+      },
+      {
+        "owd": 14,
+        "rom": "8B08226009D3AC28"
+      },
+      {
+        "owd": 15,
+        "rom": "3600000670180E28"
+      },
+      {
+        "owd": 16,
+        "rom": "110622610F61A928"
+      },
+      {
+        "owd": 17,
+        "rom": "040622611C111328"
+      },
+      {
+        "owd": 18,
+        "rom": "4506226147583B28"
+      },
+      {
+        "owd": 19,
+        "rom": "76062261724DD728"
+      },
+      {
+        "owd": 20,
+        "rom": "67062261101B8F28"
+      },
+      {
+        "owd": 21,
+        "rom": "310416852FDAFF28"
+      }
+    ],
+    "listCommand": "",
     "smokeWarning": 500,
     "smokeAlarm": 1000,
     "ioEnabled": true,
     "controllerNumber": 1,
-    "inputConfig": [
-      {
-        "name": "Eingang 1",
-        "invert": false
-      },
-      {
-        "name": "Eingang 2",
-        "invert": false
-      },
-      {
-        "name": "Eingang 3",
-        "invert": false
-      },
-      {
-        "name": "Eingang 4",
-        "invert": false
-      }
-    ],
-    "relayConfig": [
-      {
-        "name": "Relais 1",
-        "invert": false
-      },
-      {
-        "name": "Relais 2",
-        "invert": false
-      },
-      {
-        "name": "Relais 3",
-        "invert": false
-      },
-      {
-        "name": "Relais 4",
-        "invert": false
-      },
-      {
-        "name": "Wechsler",
-        "invert": false
-      }
-    ],
-    "analogName": "Analogausgang",
-    "analogMin": 0,
-    "analogMax": 10
+    "removeLegacyChannels": false
   },
   "objects": [],
   "instanceObjects": [
@@ -126,28 +165,28 @@
       "native": {}
     },
     {
-      "_id": "info.discoveredDevices",
+      "_id": "info.unmappedOwd",
       "type": "state",
       "common": {
-        "name": "Erkannte Geräte",
-        "type": "number",
-        "role": "value",
-        "read": true,
-        "write": false,
-        "def": 0
-      },
-      "native": {}
-    },
-    {
-      "_id": "info.lastDiscoveredDevice",
-      "type": "state",
-      "common": {
-        "name": "Zuletzt erkanntes Gerät",
+        "name": "Letzte unbekannte OWD",
         "type": "string",
         "role": "text",
         "read": true,
         "write": false,
         "def": ""
+      },
+      "native": {}
+    },
+    {
+      "_id": "info.mappedDevices",
+      "type": "state",
+      "common": {
+        "name": "OWD-ROM-Zuordnungen",
+        "type": "number",
+        "role": "value",
+        "read": true,
+        "write": false,
+        "def": 0
       },
       "native": {}
     },
